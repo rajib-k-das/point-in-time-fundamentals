@@ -22,6 +22,9 @@ with reported as (
         valid_to,
         is_current,
         is_restatement,
+        -- Filing that reported this version, and the filing whose value it replaced.
+        accession_number,
+        previous_version_accession_number as prior_accession_number,
         is_tag_switch,
         is_scale_error,
         false as is_derived
@@ -47,6 +50,10 @@ derived_q4 as (
         valid_to,
         is_current,
         is_restatement,
+        -- A derived Q4 is computed from two filings (annual minus nine-month), so no single
+        -- accession number applies; both are null rather than guessed.
+        cast(null as varchar) as accession_number,
+        cast(null as varchar) as prior_accession_number,
         false as is_tag_switch,
         false as is_scale_error,
         true  as is_derived
