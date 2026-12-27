@@ -113,6 +113,7 @@ windows as (
         lead(first_filed_date + 1) over fact_history                          as valid_to,
         lag(value) over fact_history                                          as previous_version_value,
         lag(concept) over fact_history                                        as previous_version_concept,
+        lag(accession_number) over fact_history                               as previous_version_accession_number,
         last_value(value) over (
             fact_history rows between unbounded preceding and unbounded following
         )                                                                     as current_value
@@ -156,6 +157,8 @@ select
     previous_version_concept,
     form,
     accession_number,
+    -- The filing that first reported the value this version replaced (null for version 1).
+    previous_version_accession_number,
     first_filed_date,
     last_confirmed_date,
     times_reported,
